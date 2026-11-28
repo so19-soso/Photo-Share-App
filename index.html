@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>マイフォト</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f2d2a">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="マイフォト">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
 :root{--bg:#f6f5f2;--fg:#1f1e1d;--mut:#77746e;--card:#fff;--ac:#2f2d2a;--acfg:#fff;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#141413;--fg:#f0eee9;--mut:#9a968e;--card:#1f1e1d;--ac:#f0eee9;--acfg:#141413;color-scheme:dark}}
@@ -130,6 +138,7 @@ $("del").onclick = async () => {
   try { await deleteDoc(ref); say("削除しました"); }
   catch (e) { say("失敗しました：" + (e.code || e.message)); }
 };
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
 </html>
